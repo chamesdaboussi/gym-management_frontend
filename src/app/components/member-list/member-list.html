@@ -8,7 +8,7 @@
   @if (error) { <p class="error" role="alert">{{ error }}</p><button type="button" class="secondary" (click)="loadMembers()">Réessayer</button> }
   @if (message) { <p class="success" role="status">{{ message }}</p> }
   @if (!loading && filteredMembers.length > 0) {
-    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nom complet</th><th>Âge</th><th>Email</th><th>Téléphone</th><th>Actions</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nom complet</th><th>Âge</th><th>Email</th><th>Téléphone</th></tr></thead><tbody>
       @for (member of filteredMembers; track member.id) {
         <tr><td>{{ member.id }}</td><td><span class="avatar">{{ (member.fullName || '?').slice(0,1) | uppercase }}</span>{{ member.fullName | uppercase }}</td><td><span [ngClass]="member.age >= 18 ? 'adult' : 'minor'">{{ member.age | memberAge }}</span></td><td>{{ member.email }}</td><td>{{ member.phone || 'Non renseigné' }}</td><td><app-member-actions [id]="member.id!" [busy]="deleting" (remove)="deleteMember($event)"></app-member-actions></td></tr>
       }
