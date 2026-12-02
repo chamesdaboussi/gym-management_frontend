@@ -1,0 +1,18 @@
+<section class="hero">
+  <div><span class="eyebrow">ESPACE ADMINISTRATION</span><h1>Gestion des membres</h1><p>Retrouvez et gérez les membres de votre salle de sport.</p></div>
+  <a class="btn primary" routerLink="/members/add">+ Ajouter un membre</a>
+</section>
+<section class="panel">
+  <div class="toolbar"><h2>{{ members.length }} membres</h2><input aria-label="Rechercher un membre" [(ngModel)]="search" placeholder="Rechercher par nom, email ou téléphone"></div>
+  @if (loading) { <p>Chargement...</p> }
+  @if (error) { <p class="error" role="alert">{{ error }}</p><button type="button" class="secondary" (click)="loadMembers()">Réessayer</button> }
+  @if (message) { <p class="success" role="status">{{ message }}</p> }
+  @if (!loading && filteredMembers.length > 0) {
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nom complet</th><th>Âge</th><th>Email</th><th>Téléphone</th><th>Actions</th></tr></thead><tbody>
+      @for (member of filteredMembers; track member.id) {
+        <tr><td>{{ member.id }}</td><td><span class="avatar">{{ (member.fullName || '?').slice(0,1) | uppercase }}</span>{{ member.fullName | uppercase }}</td><td><span [ngClass]="member.age >= 18 ? 'adult' : 'minor'">{{ member.age | memberAge }}</span></td><td>{{ member.email }}</td><td>{{ member.phone || 'Non renseigné' }}</td><td><app-member-actions [id]="member.id!" [busy]="deleting" (remove)="deleteMember($event)"></app-member-actions></td></tr>
+      }
+    </tbody></table></div>
+  }
+  @if (!loading && !error && filteredMembers.length === 0) { <p>Aucun membre trouvé.</p> }
+</section>

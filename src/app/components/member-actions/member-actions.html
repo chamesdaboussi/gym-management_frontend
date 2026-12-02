@@ -1,0 +1,5 @@
+<div class="actions">
+  <a class="btn secondary" [routerLink]="['/members', id]">Détails</a>
+  <a class="btn secondary" [routerLink]="['/members/edit', id]">Modifier</a>
+  <button type="button" class="danger" [disabled]="busy" (click)="delete()">Supprimer</button>
+</div>

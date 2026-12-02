@@ -1,0 +1,10 @@
+<section class="panel detail">
+  <div class="detail-top"><span class="eyebrow">FICHE MEMBRE</span><h1>Détails du membre</h1></div>
+  @if (loading) { <p>Chargement...</p> }
+  @if (error) { <p class="error" role="alert">{{ error }}</p> }
+  @if (member; as m) {
+    <dl><dt>ID</dt><dd>{{ m.id }}</dd><dt>Nom complet</dt><dd>{{ m.fullName }}</dd><dt>Âge</dt><dd>{{ m.age }} ans</dd><dt>Email</dt><dd>{{ m.email }}</dd><dt>Téléphone</dt><dd>{{ m.phone || 'Non renseigné' }}</dd></dl>
+    <a class="btn primary" [routerLink]="['/members/edit', m.id]">Modifier</a>
+  }
+  <a class="btn secondary" routerLink="/members">Retour à la liste</a>
+</section>

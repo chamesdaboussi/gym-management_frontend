@@ -1,0 +1,33 @@
+<div class="member-card">
+  <div class="image-section">
+    <img src="/images/gym.svg" alt="Illustration d'une salle de sport">
+    <div class="overlay"><span class="eyebrow">GYM FITNESS</span><h1>Dépassez<br>vos limites.</h1><p>Chaque objectif commence par un premier pas.</p><p class="tagline">Gestion des membres • Fitness • Motivation</p></div>
+  </div>
+  <section class="form-section">
+    <span class="eyebrow">ESPACE ADMINISTRATION</span>
+    <h2>{{ memberId === null ? 'Ajouter un membre' : 'Modifier un membre' }}</h2>
+    <p class="description">Renseignez les informations personnelles du membre.</p>
+    @if (error) { <p class="error" role="alert">{{ error }}</p> }
+    @if (loading) { <p>Chargement...</p> }
+    @if (!loading && !loadFailed) {
+      <form [formGroup]="memberForm" (ngSubmit)="saveMember()">
+        <div class="form-group"><label for="fullName">Nom complet *</label><input id="fullName" formControlName="fullName" placeholder="Nom et prénom" maxlength="255">
+          @if (invalid('fullName')) { <small>Le nom est obligatoire (255 caractères maximum).</small> }
+        </div>
+        <div class="form-group"><label for="age">Âge *</label><input id="age" type="number" formControlName="age" min="16" max="2147483647" step="1" placeholder="Âge">
+          @if (invalid('age')) { <small>Saisissez un âge entier valide, de 16 ans minimum.</small> }
+        </div>
+        <div class="form-group"><label for="email">Adresse email *</label><input id="email" type="email" formControlName="email" maxlength="255" placeholder="exemple@gmail.com">
+          @if (invalid('email')) { <small>Veuillez saisir une adresse email valide.</small> }
+        </div>
+        <div class="form-group"><label for="phone">Téléphone</label><input id="phone" type="tel" formControlName="phone" maxlength="8" placeholder="12345678">
+          @if (invalid('phone')) { <small>Le téléphone doit contenir 8 chiffres.</small> }
+        </div>
+        <p class="required-text">* Champs obligatoires</p>
+        <div class="buttons"><button type="submit" class="primary" [disabled]="memberForm.invalid || saving">{{ saving ? 'Enregistrement...' : 'Enregistrer le membre' }}</button><a class="btn secondary" routerLink="/members">Annuler</a></div>
+      </form>
+    }
+    @if (loadFailed) { <a class="btn secondary" routerLink="/members">Retour à la liste</a> }
+    <p class="footer">GYM FITNESS — Management System</p>
+  </section>
+</div>
